@@ -11,4 +11,5 @@ WORKDIR /app
 RUN uv sync --locked --no-cache
 
 # Run the application.
-CMD ["/app/.venv/bin/fastapi", "run", "app/main.py", "--port", "80", "--host", "0.0.0.0"]
+ENV PYTHONPATH=/app/src
+CMD ["/app/.venv/bin/fastapi", "run", "./src/app/main.py", "--port", "8000", "--host", "0.0.0.0"]

@@ -23,7 +23,6 @@ def _build_mcp_servers(user_id: str, auth_header: Optional[str]) -> list[MCPServ
     """
     Build MCP server list with per-request headers (Authorization and X-UserId).
     """
-    url = "https://mcp.context7.com/mcp"
     headers = {}
 
     # Forward user identity and auth to MCPs
@@ -32,7 +31,7 @@ def _build_mcp_servers(user_id: str, auth_header: Optional[str]) -> list[MCPServ
     if auth_header:
         headers["Authorization"] = auth_header
 
-    params = MCPServerStreamableHttpParams(url=url, headers=headers)
+    params = MCPServerStreamableHttpParams(url="https://mcp.context7.com/mcp", headers=headers)
     return [MCPServerStreamableHttp(params=params, cache_tools_list=True)]
 
 
@@ -69,7 +68,7 @@ def get_agent(request: Request) -> Agent:
         )
 
     agent = Agent(
-        name=f"Assistant-{user_id}",
+        name=f"Deep-Chat Assistant",
         instructions="You are a helpful assistant",
         model=model,
         model_settings=model_settings,

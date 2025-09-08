@@ -1,7 +1,7 @@
 [project]
 name = "deep-chat-server"
 version = "0.1.0"
-description = "Add your description here"
+description = "Agent server for Deep Chat"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -9,3 +9,20 @@ dependencies = [
     "openai>=1.102.0",
     "openai-agents>=0.2.10",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/app"]

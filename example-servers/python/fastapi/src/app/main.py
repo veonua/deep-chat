@@ -20,7 +20,7 @@ from agents import Agent, Runner, trace
 
 import openai
 
-from agent_factory import get_agent
+from app.agent_factory import get_agent
 
 
 app = FastAPI()
@@ -39,6 +39,10 @@ app.add_middleware(
 async def root():
     return {"message": "Hello Bigger Applications!"}
 
+
+@app.get("/health", status_code=status.HTTP_200_OK, include_in_schema=False)    
+async def health():
+    return {"status": "ok"}
 
 def create_chat_body(body, stream=False) -> list[ResponseInputItemParam]:
     # Text messages are stored inside request body using the Deep Chat JSON format:
